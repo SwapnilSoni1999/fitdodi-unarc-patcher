@@ -1,0 +1,23 @@
+# Local testing, profiles and generated files
+/qa/
+/src-tauri/examples/probe.rs
+/target/
+/dist/
+/release/
+node_modules/
+*.log
+*.dmp
+*.pdb
+.env
+.env.*
+
+# Keep downloads and installer data out of source control
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.doi
+*.bin
+*.arc
+*.pak

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unarc Helper</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M9.2 9.4a2.85 2.85 0 0 1 5.6.45c0 2.1-2.8 2.35-2.8 4.15m0 3h.01"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M13 2.5H6A1.5 1.5 0 0 0 4.5 4v16A1.5 1.5 0 0 0 6 21.5h12a1.5 1.5 0 0 0 1.5-1.5V9ZM13 3v5a1 1 0 0 0 1 1h5M8 13h7m-7 4h5"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2.5 18V6A2 2 0 0 1 4.5 4h5l2.5 2.5h6A2 2 0 0 1 20 8.5V10M2.5 18 5 10h17l-2.25 8A2 2 0 0 1 18 20H4.5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5 4 5.4v6.1c0 4 3.8 8.6 8 10 4.2-1.4 8-6 8-10V5.4ZM8.5 11.5l2.5 2.4 4.7-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6m0 4h.01"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1.5 1.5 0 0 0-1.5 1.5V14A1 1 0 0 0 5 15h.5"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <img class="brand" src="logo.svg" alt="">
+    <strong>Unarc Helper</strong><span class="version">v1.0.0</span>
+    <button class="text-btn" id="archives"><svg><use href="#shield"/></svg>Check archives</button><button class="text-btn" id="help"><svg><use href="#question"/></svg>Help</button>
+  </div></header>
+  <main class="wrap">
+    <h1 id="title">Patch your installer</h1>
+    <p class="intro" id="intro">Check a DODI or FitGirl installer for a compatible AFR thread fix.</p>
+    <section id="drop" aria-labelledby="zone-title" data-state="empty">
+      <img id="graphic" src="folder.svg" alt="">
+      <div id="badge" hidden><svg><use id="status-icon" href="#file"/></svg></div>
+      <div class="zone-body" aria-live="polite">
+        <h2 id="zone-title">Drop Setup.exe here</h2>
+        <p id="detail">Browse for the original file or paste its path.</p>
+      </div>
+      <button class="button secondary" id="choose"><svg><use href="#folder"/></svg><span id="choose-label">Browse files</span></button>
+    </section>
+    <div id="alert" role="alert" hidden></div>
+    <div class="settings">
+      <div class="row">
+        <span class="tile"><svg><use href="#chip"/></svg></span>
+        <div class="expand"><h3>AFR workers</h3><p id="cpu">Detecting logical processors…</p></div>
+        <strong class="value" id="workers"></strong><span class="auto">Auto</span>
+      </div>
+      <div class="row">
+        <span class="tile"><svg><use href="#file"/></svg></span>
+        <div class="expand"><h3 id="output-label">Output file</h3><p id="dest">Saved beside the original installer</p></div>
+        <code id="output-name">Setup_patched.exe</code>
+      </div>
+    </div>
+  </main>
+  <footer><div class="wrap bottom">
+    <div class="safe"><svg><use href="#shield"/></svg>Original file stays unchanged</div>
+    <button id="action" class="button primary" disabled><span id="action-label">Create patched copy</span><svg><use id="action-icon" href="#arrow"/></svg></button>
+  </div></footer>
+  <dialog id="about">
+    <div class="dialog-head"><h2>How it works</h2><button class="icon-btn" id="close" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+    <p>An AFR crash can cause <b>unarc.dll error −11</b>. A write failure can also come from a full drive or a folder the installer cannot write to.</p>
+    <ol>
+      <li>Select your original <b>Setup.exe</b>. The patch requires a compatible unsigned Inno Setup file with arc.ini and an AFR decoder that supports this option.</li>
+      <li>The patcher sets the AFR worker count to one fewer than the logical processors available here, with a minimum of 1 and a maximum of 8.</li>
+      <li>It saves a verified copy beside the source. On another PC, patch the original again to adapt to that computer.</li>
+    </ol>
+    <h3>Other unpacking errors</h3><p>For read or CRC errors (−6 or −12), try <b>Check archives</b>. For low memory (−5), close unused apps. These errors have different causes and may need a different fix.</p><p class="note">Files stay on this PC. Nothing is uploaded or launched. A matching checksum does not establish that a file is safe.</p>
+    <div id="source-info" hidden><div class="hash-row"><b>Selected file SHA-256</b><button id="copy-source" class="text-btn"><svg><use href="#copy"/></svg><span>Copy</span></button></div>
+    <code id="source-hash" class="hash"></code></div>
+    <div id="result-hash" hidden><div class="hash-row"><b>Patched copy SHA-256</b><button id="copy-result" class="text-btn"><svg><use href="#copy"/></svg><span>Copy</span></button></div><code id="copy-hash" class="hash"></code></div>
+  </dialog>
+  <dialog id="scan">
+    <div class="dialog-head"><h2>Check archives</h2><button class="icon-btn" id="dismiss" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+    <p>Compare repack files with the local MD5, SHA-1, SHA-256 or SFV list that covers the most archives. You can do this even if there’s no AFR fix.</p>
+    <div class="scan-source"><b>Installer folder</b><div id="scan-location"></div></div>
+    <div id="scan-result" aria-live="polite"></div>
+    <progress id="progress" max="100" value="0" hidden></progress>
+    <p id="progress-text" hidden></p>
+    <div class="scan-actions">
+      <button class="button secondary" id="scan-pick"><svg><use href="#folder"/></svg>Select Setup.exe</button>
+      <button class="button primary" id="scan-go">Start check</button>
+    </div>
+  </dialog>
+</body>
+</html>
