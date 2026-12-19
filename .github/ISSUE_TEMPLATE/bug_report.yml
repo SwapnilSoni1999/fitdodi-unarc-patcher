@@ -1,0 +1,55 @@
+name: Report a problem
+description: Get help with Unarc Helper, a specific installer, or an error message.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Hide usernames and personal file paths in any text or screenshots. Please don't upload installers, game files, or crash dumps.
+
+  - type: dropdown
+    id: step
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Downloading or opening Unarc Helper
+        - Selecting Setup.exe
+        - Checking archives
+        - Creating the patched copy
+        - Finding or running Setup_patched.exe
+        - Installing the game with the patched copy
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Tell us what you tried, what you expected, and what happened instead. Include the exact error message or code if you saw one.
+      placeholder: I clicked Create patched copy and saw...
+    validations:
+      required: true
+
+  - type: input
+    id: game
+    attributes:
+      label: Which game were you installing?
+      placeholder: Game title and version, if known
+
+  - type: dropdown
+    id: repack
+    attributes:
+      label: Which repack are you using?
+      options:
+        - DODI
+        - FitGirl
+        - Other
+        - Not sure
+
+  - type: input
+    id: versions
+    attributes:
+      label: Windows and Unarc Helper versions
+      description: Share what you know. The app version appears next to its name.
+      placeholder: Windows 11, Unarc Helper v1.0.0

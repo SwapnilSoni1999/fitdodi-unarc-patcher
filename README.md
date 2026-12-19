@@ -29,6 +29,10 @@ Compatibility depends on how the installer was built. We tested one real DODI in
 
 [Full user guide](README.txt) · [All releases](https://github.com/SwapnilSoni1999/fitdodi-unarc-patcher/releases)
 
+## Having an issue?
+
+[**Please create an issue**](https://github.com/SwapnilSoni1999/fitdodi-unarc-patcher/issues/new?template=bug_report.yml) and tell us where you got stuck. Include the exact error message if you saw one. Hide personal details in screenshots and avoid attaching installers or game files.
+
 <details>
 <summary>For developers · build, tests and source layout</summary>
 
