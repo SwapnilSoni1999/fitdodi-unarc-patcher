@@ -2,7 +2,11 @@
 
 **[Download Unarc-Helper.exe for Windows (64-bit)](https://github.com/SwapnilSoni1999/fitdodi-unarc-patcher/releases/latest/download/Unarc-Helper.exe)**
 
-Getting **unarc.dll error -11** while installing a game? Unarc Helper can fix one cause of this error when a compatible installer uses too many CPU threads to unpack files. It makes a separate copy and leaves the original installer and game files alone.
+Unarc Helper is **designed specifically for DODI and FitGirl repacks**. It can fix **unarc.dll error -11** when a compatible installer uses too many CPU threads to unpack files. It creates a separate copy and leaves your original files untouched.
+
+## Watch the 26-second walkthrough
+
+https://github.com/user-attachments/assets/8895cae9-4582-4f50-b4d5-81dd5a43cdcb
 
 ## How to use it
 
